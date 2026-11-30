@@ -14,32 +14,54 @@
       "description": "A model that takes a question and a set of paper chunks and returns an answer"
     },
     {
-        "unique-id": "faithfulness-checker",
-        "node-type": "model",
-        "name": "Faithfulness Checker (BART-large-MNLI)",
-        "description": "Compares a paper chunk (evidence) with the model's answer (claim) and returns entailment (supported), neutral (not shown either way) or contradiction, each with a score"
+      "unique-id": "faithfulness-checker",
+      "node-type": "model",
+      "name": "Faithfulness Checker (BART)",
+      "description": "BART-large-MNLI model that compares a paper chunk (evidence) with the model's answer (claim) and returns entailment (supported), neutral (not shown either way) or contradiction, each with a score"
     }
   ],
   "relationships": [
     {
-        "unique-id": "model-to-index",
-        "description": "The answer step gets matching chunks from the search index",
-        "relationship-type": {
-            "connects": {
-                "source": { "node": "answer-model" },
-                "destination": { "node": "search-index" }
-            }
+      "unique-id": "model-to-index",
+      "description": "The answer step gets matching chunks from the search index",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "answer-model"
+          },
+          "destination": {
+            "node": "search-index"
+          }
         }
+      }
     },
     {
-        "unique-id": "answer-model-to-faithfulness-checker",
-        "description": "The search index supplies paper chunks to the faithfulness checker as evidence",
-        "relationship-type": {
-            "connects": {
-                "source": { "node": "answer-model" },
-                "destination": { "node": "faithfulness-checker" }
-            }
+      "unique-id": "answer-model-to-faithfulness-checker",
+      "description": "The answer model sends its answer to the faithfulness checker to be verified",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "answer-model"
+          },
+          "destination": {
+            "node": "faithfulness-checker"
+          }
         }
+      }
+    },
+    {
+      "unique-id": "search-index-to-faithfulness-checker",
+      "description": "The search index supplies paper chunks to the faithfulness checker as evidence",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "search-index"
+          },
+          "destination": {
+            "node": "faithfulness-checker"
+          }
+        }
+      }
     }
-    ]
+  ]
 }
