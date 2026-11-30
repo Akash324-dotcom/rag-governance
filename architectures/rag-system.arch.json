@@ -1,0 +1,45 @@
+{
+  "$schema": "https://calm.finos.org/release/1.3/meta/calm.json",
+  "nodes": [
+    {
+      "unique-id": "search-index",
+      "node-type": "database",
+      "name": "FAISS Search Index",
+      "description": "Stores paper chunks and finds the closest matches to a question"
+    },
+    {
+      "unique-id": "answer-model",
+      "node-type": "model",
+      "name": "Answer Model (TinyLlama-1.1B)",
+      "description": "A model that takes a question and a set of paper chunks and returns an answer"
+    },
+    {
+        "unique-id": "faithfulness-checker",
+        "node-type": "model",
+        "name": "Faithfulness Checker (BART-large-MNLI)",
+        "description": "Compares a paper chunk (evidence) with the model's answer (claim) and returns entailment (supported), neutral (not shown either way) or contradiction, each with a score"
+    }
+  ],
+  "relationships": [
+    {
+        "unique-id": "model-to-index",
+        "description": "The answer step gets matching chunks from the search index",
+        "relationship-type": {
+            "connects": {
+                "source": { "node": "answer-model" },
+                "destination": { "node": "search-index" }
+            }
+        }
+    },
+    {
+        "unique-id": "answer-model-to-faithfulness-checker",
+        "description": "The search index supplies paper chunks to the faithfulness checker as evidence",
+        "relationship-type": {
+            "connects": {
+                "source": { "node": "answer-model" },
+                "destination": { "node": "faithfulness-checker" }
+            }
+        }
+    }
+    ]
+}
